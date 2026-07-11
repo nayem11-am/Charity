@@ -3,6 +3,7 @@ import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import WhatsAppButton from '@/components/layout/WhatsAppButton';
+import ScrollToTopOnRefresh from '@/components/common/ScrollToTopOnRefresh';
 
 export const metadata: Metadata = {
   title: 'Hope Foundation | Building Brighter Futures for Children',
@@ -23,6 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body suppressHydrationWarning>
+        <ScrollToTopOnRefresh />
         <Navbar />
         <main id="main-content">{children}</main>
         <Footer />
@@ -31,3 +33,4 @@ export default function RootLayout({
     </html>
   );
 }
+

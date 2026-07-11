@@ -1,17 +1,23 @@
 'use client';
 
-import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
+import { X } from 'lucide-react';
 import NavLink from '@/components/common/NavLink';
 import Logo from '@/components/common/Logo';
 import { NAV_ITEMS } from '@/lib/constants';
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const pathname = usePathname();
   const previousPathnameRef = useRef(pathname);
-  const canUsePortal = typeof window !== 'undefined';
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -84,16 +90,24 @@ export default function MobileMenu() {
         <span className="mobile-menu__bar" />
       </button>
 
-      {canUsePortal && isOpen
+      {isMounted && isOpen && typeof document !== 'undefined'
         ? createPortal(
             <>
-              <div className="mobile-menu__backdrop" onClick={close} aria-hidden="true" />
+              <div
+                className="mobile-menu__backdrop mobile-menu__backdrop--open"
+                onClick={close}
+                aria-hidden="true"
+              />
 
-              <nav id="mobile-menu-panel" className="mobile-menu__panel mobile-menu__panel--open" aria-label="Mobile navigation">
+              <nav
+                id="mobile-menu-panel"
+                className="mobile-menu__panel mobile-menu__panel--open"
+                aria-label="Mobile navigation"
+              >
                 <div className="mobile-menu__header">
                   <Logo />
                   <button type="button" className="mobile-menu__close" onClick={close} aria-label="Close menu">
-                    ×
+                    <X size={22} />
                   </button>
                 </div>
                 <ul className="mobile-menu__list">
@@ -103,9 +117,9 @@ export default function MobileMenu() {
                     </li>
                   ))}
                 </ul>
-                <a href="/donate" className="btn btn--primary mobile-menu__cta" onClick={close}>
+                <Link href="/donate" className="btn btn--primary mobile-menu__cta" onClick={close}>
                   Donate Now
-                </a>
+                </Link>
               </nav>
             </>,
             document.body,
@@ -114,3 +128,6 @@ export default function MobileMenu() {
     </>
   );
 }
+
+
+

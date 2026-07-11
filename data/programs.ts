@@ -15,7 +15,7 @@ export const programDetails: ProgramDetail[] = [
     id: 'education',
     label: 'Education',
     tagline: 'Learning opens every door',
-    image: '/images/hero.webp',
+    image: '/images/education.webp',
     imageAlt: 'Children seated in a bright classroom, engaged in learning',
     intro:
       'Education is the most powerful tool we can give a child. When a child can read, write, and think critically, they gain the ability to shape their own future — and to lift their entire community.',
